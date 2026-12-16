@@ -1,0 +1,92 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.6' //boot/batch bom
+}
+
+group = 'neon'
+version = '1'
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.batch:spring-batch-bom:5.2.3"
+        }
+    }
+
+    apply plugin: 'java'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+
+    bootJar {
+        archiveFileName = 'neon.jar'
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    dependencies {
+        /*
+        * web mvc
+        * */
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+
+        /*
+        * batch
+        * */
+        implementation 'org.springframework.boot:spring-boot-starter-batch'
+
+        /*
+        * actuator
+        * */
+        implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+        /*
+        * kafka
+        * */
+        //implementation 'org.springframework.kafka:spring-kafka'
+
+        /*
+        * mysql / jpa
+        * */
+        implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+        runtimeOnly 'com.mysql:mysql-connector-j'
+        //runtimeOnly 'org.postgresql:postgresql'
+
+        /*
+        * data serializer - JsonProcessingException / logging
+        * */
+        implementation 'ch.qos.logback:logback-classic'
+
+        compileOnly 'org.projectlombok:lombok'
+        annotationProcessor 'org.projectlombok:lombok'
+
+        /*
+        * Test Containers for test comfortability
+        * */
+        implementation 'org.springframework.boot:spring-boot-testcontainers'
+
+        /*
+        * test container / postgresql
+        * */
+        testImplementation 'org.testcontainers:junit-jupiter'
+        testImplementation 'org.testcontainers:mysql'
+        //testImplementation 'org.testcontainers:postgresql'
+
+        testCompileOnly 'org.projectlombok:lombok'
+        testAnnotationProcessor 'org.projectlombok:lombok'
+
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+}
