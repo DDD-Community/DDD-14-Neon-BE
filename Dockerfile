@@ -16,4 +16,4 @@ COPY --from=build /app/build/libs/neon.jar neon.jar
 
 VOLUME /tmp
 
-ENTRYPOINT ["java","-jar","igloo.jar"]
+ENTRYPOINT ["java","-jar","neon.jar"]
