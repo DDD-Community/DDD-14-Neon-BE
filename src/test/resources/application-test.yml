@@ -7,10 +7,5 @@ spring:
       hibernate:
         format_sql: true #pretty format
         highlight_sql : true #colored
-#  sql:
-#    init:
-#      mode: always
-#      schema-locations: classpath:org/springframework/batch/core/schema-drop-postgresql.sql
-#  batch:
 #    jdbc:
-#      initialize-schema: always
+#      initialize-schema: always #never
