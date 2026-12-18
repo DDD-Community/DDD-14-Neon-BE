@@ -1,0 +1,21 @@
+# 운영 설정 - 실제 값은 배포 환경변수로 주입 (이 파일에 비밀값을 넣지 말 것)
+# 필수 환경변수: SPRING_PROFILES_ACTIVE=prod, DB_URL, DB_USERNAME, DB_PASSWORD
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+#  batch:
+#    job:                  # prod 환경에서 직접 주입하는 방식
+#      enabled: false
+#    jdbc:
+#      initialize-schema: always #never
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none # 운영 스키마는 자동 변경하지 않음
+
+logging:
+  level:
+    com.neon: INFO

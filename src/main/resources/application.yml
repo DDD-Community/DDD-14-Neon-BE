@@ -1,0 +1,17 @@
+# 공통 설정 (모든 프로파일에 적용)
+# 프로파일별 설정: application-local.yml / application-prod.yml
+server:
+  port: 8080
+
+spring:
+  application:
+    name: neon
+  profiles:
+    default: local # 프로파일 미지정 시 local 사용 (운영은 SPRING_PROFILES_ACTIVE=prod 필수)
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
