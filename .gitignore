@@ -37,6 +37,7 @@ out/
 .vscode/
 
 ### Application Config ###
-src/main/resources/application*.yml
+# 설정 파일은 커밋하고, 개인 환경변수 파일만 제외
+.env
 
 .DS_Store

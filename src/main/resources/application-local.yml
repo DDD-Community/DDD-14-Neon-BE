@@ -1,0 +1,28 @@
+# 로컬 개발용 설정
+# 값은 환경변수 또는 프로젝트 루트의 .env로 덮어쓸 수 있음: DB_URL, DB_USERNAME, DB_PASSWORD
+spring:
+  config:
+    import: optional:file:.env[.properties] # .env가 없으면 기본값 사용
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/neon?serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+#  batch:
+#    job:
+#      enabled: false
+#    jdbc:
+#      initialize-schema: always #never
+
+  jpa:
+    show-sql: true # SQL 실행문 로그로 기록
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true # pretty format
+        highlight_sql: true # colored
+
+logging:
+  level:
+    com.neon: DEBUG
